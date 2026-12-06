@@ -258,26 +258,7 @@
                 </div>
             </div>
 
-            <!-- 行事曆加入按鈕 -->
-            <div class="mt-10 flex flex-wrap items-center justify-center gap-3.5">
-                <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E5%A9%9A%E7%A6%AE%E6%99%9A%E5%AE%B4%EF%BD%9C%E8%B2%9D%E6%96%AF%E8%96%87%E6%A6%B3%E5%A9%9A%E5%AE%B4%E6%9C%83%E9%A4%A8&dates=20270605T173000/20270605T213000&details=17%3A30+%E5%85%A5%E5%A0%B4+%EF%BD%9C+18%3A00+%E5%85%B8%E7%A6%AE%E9%96%8B%E5%A7%8B%E3%80%82%E8%AA%A0%E6%91%AF%E9%82%80%E8%AB%8B%E6%82%A8%E8%92%9E%E8%87%A8%E5%88%86%E4%BA%AB%E5%96%9C%E6%82%85%EF%BC%81&location=%E8%B2%9D%E6%96%AF%E8%96%87%E6%A6%B3%E5%A9%9A%E5%AE%B4%E6%9C%83%E9%A4%A8" 
-                   target="_blank" 
-                   rel="noopener noreferrer"
-                   class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-bronze text-forest font-medium text-xs sm:text-sm hover:bg-bronzeLight transition-all shadow-sm">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-                    </svg>
-                    <span>加入 Google 日曆</span>
-                </a>
-
-                <button type="button" onclick="downloadICS()" 
-                   class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-transparent border border-linen/35 text-linen font-medium text-xs sm:text-sm hover:bg-linen/10 transition-all">
-                    <svg class="w-4 h-4 text-bronzeLight" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
-                    </svg>
-                    <span>下載行事曆檔案 (.ics)</span>
-                </button>
-            </div>
+            <!-- 行事曆加入區塊已移除 -->
         </div>
     </section>
 
@@ -465,17 +446,16 @@
 
                         <div>
                             <label for="guestEmail" class="block font-serif text-sm font-semibold text-forest mb-2">
-                                電子信箱 <span class="text-bronze">*</span>
+                                電子信箱 <span class="text-xs font-normal text-inkMuted">（選填）</span>
                             </label>
                             <input 
                                 type="email" 
                                 id="guestEmail" 
                                 name="entry.456547806" 
-                                required 
                                 placeholder="例如：name@example.com"
                                 class="w-full px-4 py-3 rounded-xl bg-linen/70 border border-sage/25 text-ink text-sm transition-all"
                             />
-                            <p class="text-[11px] text-inkMuted mt-1">用於寄送行前溫馨提醒與電子喜帖</p>
+                            <p class="text-[11px] text-inkMuted mt-1">若方便提供，可用於寄送行前溫馨提醒</p>
                         </div>
                     </div>
 
@@ -685,13 +665,7 @@
 
                     <!-- 底部操作按鈕組 -->
                     <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
-                        <button type="button" onclick="downloadICS()" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-forest text-linen text-xs sm:text-sm font-medium tracking-wider hover:bg-sage transition-all flex items-center justify-center gap-2">
-                            <svg class="w-4 h-4 text-bronzeLight" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-                            </svg>
-                            <span>加入手機行事曆 (.ics)</span>
-                        </button>
-                        <button type="button" onclick="reopenForm()" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-white border border-sage/40 text-forest text-xs sm:text-sm font-medium tracking-wider hover:bg-sagePale/50 transition-all">
+                        <button type="button" onclick="reopenForm()" class="w-full sm:w-auto px-7 py-3 rounded-xl bg-forest text-linen text-xs sm:text-sm font-medium tracking-wider hover:bg-sage transition-all">
                             修改或為親友填寫另一份
                         </button>
                     </div>
@@ -821,9 +795,9 @@
             }
 
             const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-            if (!email || !emailPattern.test(email)) {
+            if (email && !emailPattern.test(email)) {
                 e.preventDefault();
-                displayError('請輸入有效的電子信箱格式（例如：name@example.com）。');
+                displayError('請輸入有效的電子信箱格式（例如：name@example.com），或留空不填。');
                 document.getElementById('guestEmail').focus();
                 return;
             }
@@ -889,7 +863,7 @@
 
         function showConfirmationCard(data) {
             document.getElementById('resName').textContent = data.name;
-            document.getElementById('resEmail').textContent = data.email;
+            document.getElementById('resEmail').textContent = data.email || '未填寫';
             document.getElementById('resRelation').textContent = data.relation;
             document.getElementById('resHeadcount').textContent = Number(data.headcount) === 0 ? '0 位（不克出席，遙寄祝福）' : `${data.headcount} 位`;
             document.getElementById('resDiet').textContent = data.diet;
@@ -944,35 +918,6 @@
                 console.warn('讀取本機資料失敗', err);
             }
         });
-
-        // 8. 下載 .ics 行事曆檔案
-        function downloadICS() {
-            const icsLines = [
-                'BEGIN:VCALENDAR',
-                'VERSION:2.0',
-                'PRODID:-//Botanical Wedding 2027.06.05//ZH',
-                'CALSCALE:GREGORIAN',
-                'BEGIN:VEVENT',
-                'DTSTART;TZID=Asia/Taipei:20270605T173000',
-                'DTEND;TZID=Asia/Taipei:20270605T213000',
-                'SUMMARY:婚禮晚宴｜貝斯薇榳婚宴會館',
-                'DESCRIPTION:2027年06月05日 17:30入場｜18:00典禮開始。大眾運輸（捷運＋公車）：可搭乘捷運至三重國小站後轉乘公車（例如 274 路至「穀保中學」站下車）再步行前往。自行開車：館內附設停車場（含無障礙車位）。',
-                'LOCATION:貝斯薇榳婚宴會館',
-                'STATUS:CONFIRMED',
-                'END:VEVENT',
-                'END:VCALENDAR'
-            ].join('\r\n');
-
-            const blob = new Blob([icsLines], { type: 'text/calendar;charset=utf-8' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.setAttribute('download', '20270605_婚禮晚宴邀請.ics');
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
-        }
     </script>
 </body>
 </html>
